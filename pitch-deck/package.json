@@ -4,7 +4,8 @@
   "type": "module",
   "scripts": {
     "dev": "slidev --port 3030",
-    "build": "slidev build"
+    "build": "slidev build",
+    "export:three:pptx": "slidev export slides-three.md --format pptx --with-clicks false --output dist/gutfeeling-project-findings-3-slides"
   },
   "dependencies": {
     "@slidev/cli": "53.1.0",
@@ -16,5 +17,8 @@
     "pptxgenjs": {
       "image-size": "2.1.0"
     }
+  },
+  "devDependencies": {
+    "playwright-chromium": "^1.63.0"
   }
 }

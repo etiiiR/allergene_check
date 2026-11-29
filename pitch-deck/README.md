@@ -29,4 +29,20 @@ unset SURREALDB_USER SURREALDB_PASS ACCOUNT_SETUP_TOKEN ALLOW_DEMO_SEED
 unset APP_URL APP_HOST_PORT ML_SERVICE_HOST_PORT
 ```
 
+## Export the three-slide PowerPoint
+
+Install the deck and browser dependencies once, then export the condensed
+project overview and findings:
+
+```sh
+npm --prefix pitch-deck ci
+npm --prefix web exec -- playwright install chromium
+npm --prefix pitch-deck run export:three:pptx
+```
+
+The PowerPoint is written to `pitch-deck/dist/gutfeeling-project-findings-3-slides.pptx`.
+Standard Slidev PPTX export uses a full-slide image for each slide to preserve
+its layout; use `--format pptx-editable` if you need selectable text and shapes,
+then inspect the result because some browser styling remains image content.
+
 The final Compose command removes this demo's disposable database volume. Use a dedicated terminal so its exported settings are only used for the demo.
